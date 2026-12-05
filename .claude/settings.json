@@ -1,0 +1,22 @@
+{
+  "enabledPlugins": {
+    "apify@inline": false,
+    "canva@inline": false
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/dist/**)",
+      "Read(**/build/**)",
+      "Read(**/.next/**)",
+      "Read(**/package-lock.json)",
+      "Read(**/yarn.lock)",
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/*.zip)",
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.psd)",
+      "Read(./Yummy-Healthyi-Um-Zainab.pdf)"
+    ]
+  }
+}

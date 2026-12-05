@@ -1,0 +1,15 @@
+# أسرار — لا ترفع أبد
+.env
+.claude/settings.local.json
+
+# بيانات الزباين والأرقام اليومية (خاصة)
+data/orders.csv
+data/daily/
+data/insights/
+
+# ذاكرة Claude الشخصية
+memory/
+
+# ملفات مؤقتة
+.DS_Store
+Thumbs.db

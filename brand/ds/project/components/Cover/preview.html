@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:var(--paper);}
+  .cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--paper);}
+  svg{position:absolute;left:0;top:0;}
+  .sage{fill:var(--sage);} .deep{fill:var(--deep-green);} .cream{fill:var(--cream);} .cocoa{fill:var(--cocoa);}
+  .arc{fill:none;stroke:var(--cream);stroke-width:3;}
+  .tile{rx:var(--radius-lg);}
+  .text{position:absolute;left:40px;bottom:40px;max-width:440px;}
+  .name{font-family:"Lora",Georgia,serif;font-weight:600;font-size:96px;line-height:.95;color:var(--ink);margin:0;}
+  .tag{font-family:"Lora",Georgia,serif;font-size:14px;color:var(--muted);margin:16px 0 0;}
+</style></head>
+<body><div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <!--
+  blocks: sage tall slab 200x328 (bleeds top), deep-green 160x168, cream 160x120, cocoa 80x80; corners radius-lg
+  arrangement: one tall slab with satellites, slab bleeding off the top, like the logo's rounded sage rectangle
+  pattern: literal motif (the logo's heart-and-loop script) -> five half-round cream arcs across the slab, pitch space-10
+  scales: gaps space-4 (16px), margins space-10 (40px), radius-lg 24px
+  -->
+  <rect class="sage tile" x="520" y="-40" width="200" height="328" rx="24"/>
+  <rect class="deep tile" x="736" y="-24" width="160" height="168" rx="24"/>
+  <rect class="cream tile" x="736" y="160" width="160" height="120" rx="24"/>
+  <rect class="cocoa tile" x="912" y="96" width="80" height="80" rx="24"/>
+  <path class="arc" d="M560 80 a20 20 0 0 1 40 0"/>
+  <path class="arc" d="M600 120 a20 20 0 0 1 40 0"/>
+  <path class="arc" d="M640 160 a20 20 0 0 1 40 0"/>
+  <path class="arc" d="M560 200 a20 20 0 0 1 40 0"/>
+  <path class="arc" d="M600 240 a20 20 0 0 1 40 0"/>
+</svg>
+<div class="text">
+  <p class="name">Yummy<br>Healthyi</p>
+  <p class="tag">حلا راقي.. يليق بمن تحب</p>
+</div>
+</div></body></html>

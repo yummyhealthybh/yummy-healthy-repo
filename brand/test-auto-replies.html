@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة الردود الآلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm Bahraini home kitchen, calm and elegant
+   IDEA: a phone showing the Instagram DM exactly as a customer sees it
+   PICTURE: the phone chat itself, working, at the top
+   COLOUR and TYPE: paper ground, sage brand, deep-green weight, cocoa accent; Tajawal
+   LAYOUT: phone left of a short checklist of what to test; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F4EF,#141c1b);--panel:light-dark(#ffffff,#1d2826);--ink:light-dark(#1F2A28,#EDEAE4);
+--muted:light-dark(#5d6967,#a9b3b1);--sage:#576C6A;--deep:light-dark(#18443E,#2f6b62);--cream:light-dark(#E0DCD6,#2a3533);
+--cocoa:light-dark(#5A3A2A,#c79a80);--line:light-dark(#e4dfd7,#2c3836);--them:light-dark(#efece6,#26312f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--deep)}
+.lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(24,68,62,.45);display:flex;flex-direction:column;height:min(720px,82vh)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--sage);color:#fff}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--sage);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.top b{display:block;font-size:15px}.top small{opacity:.85;font-size:13px}
+.reset{margin-inline-start:auto;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:500 14px Tajawal,sans-serif;min-height:40px;cursor:pointer}
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;white-space:pre-line;font-size:15px;line-height:1.65}
+.me{align-self:flex-start;background:var(--deep);color:#fff;border-bottom-right-radius:6px}
+.biz{align-self:flex-end;background:var(--them);border-bottom-left-radius:6px}
+.note{align-self:center;font-size:13px;color:var(--muted);background:var(--cream);padding:6px 12px;border-radius:999px;text-align:center}
+.tag{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.chips{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;border-top:1px solid var(--line)}
+.chip{flex:none;border:1px solid var(--sage);color:var(--sage);background:transparent;border-radius:999px;padding:8px 14px;font:500 15px Tajawal,sans-serif;min-height:40px;cursor:pointer}
+:root:not([data-theme=light]) .chip{color:light-dark(var(--sage),#b9cbc8)}
+.chip:hover{background:var(--cream)}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+input{flex:1;font:16px Tajawal,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.send{border:0;background:var(--sage);color:#fff;border-radius:999px;padding:0 18px;font:700 15px Tajawal,sans-serif;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+.side h2{font-size:22px;margin:0 0 10px;color:var(--deep)}
+.side ol{margin:0 0 24px;padding-inline-start:22px}.side li{margin-bottom:8px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.try button{border:1px dashed var(--sage);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 12px;font:15px Tajawal,sans-serif;min-height:44px;cursor:pointer}
+.warn{background:var(--cream);border-radius:14px;padding:14px 16px;font-size:15px}
+.warn b{color:var(--cocoa)}
+.small{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{height:min(640px,78vh)}}
+@media(prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>جرّب الردود الآلية قبل لا تنزل</h1>
+<p class="lead">هذي نسخة تجربة من الدايركت: نفس الكلام اللي بيطلع للعميل في الإنستقرام والماسنجر، باللهجة البحرينية. اكتب أي رسالة، أو اضغط على الأزرار.</p>
+<div class="wrap">
+  <section class="phone" aria-label="محاكاة الدايركت">
+    <div class="top"><div class="av">Y</div><div><b>Yummy Healthyi</b><small>@yummyhealthyi_bh</small></div><button class="reset" id="reset" type="button">من جديد</button></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="t" autocomplete="off" placeholder="اكتب رسالة مثل عميل..." aria-label="رسالة"><button class="send">أرسل</button></form>
+  </section>
+  <aside class="side">
+    <h2>شنو تجرب</h2>
+    <ol>
+      <li>أول رسالة: لازم يطلع <b>الرد الترحيبي</b> مع المنيو.</li>
+      <li>اضغط الأزرار الأربعة، وتأكد إن كل جواب صح.</li>
+      <li>اكتب سؤال بكلامك، مثل ما يكتب العميل. الفيسبوك يرد على الأسئلة القريبة من الأزرار.</li>
+    </ol>
+    <div class="try" id="try"></div>
+    <div class="warn"><b>انتبه:</b> الكوكيز والجرانولا ما لهم سعر في الردود، لأن ما عندي أسعارهم للحين. أرسل لي السعر وأضيفه. والجوكلت ما ينكتب عنه "صحي" في أي رد.</div>
+    <p class="small">الرد على الأسئلة المكتوبة هني تقريبي. الفيسبوك يفهم المعنى بطريقته، فبعد ما ننزل الردود نجرب من حساب ثاني.</p>
+  </aside>
+</div>
+</main>
+<script>
+{
+const MENU=`🍫 كرانشي جوكلت — 7.5 د.ب
+🍫 أصابع الكرانشي — 8.5 د.ب
+🍫 المشكل — بدل 9.5 ← الحين 8.5 د.ب 🔥
+🌴 التمر بالجوكلت — بدل 12 ← الحين 8 د.ب 🔥
+🍪 كوكيز و🌿 جرانولا صحية — اسألنا عن السعر`;
+const WELCOME=`هلا والله وغلا 🤍 حياك الله في Yummy Healthyi
+بمناسبة العيد الوطني 🇧🇭 هذي أسعارنا:
+${MENU}
+🎁 إذا طلبت 3 بوكسات وفوق، التوصيل علينا
+⏳ آخر يوم للطلب: 13 ديسمبر
+عطنا خبر شنو تبي ونرد عليك بأسرع ما يمكن 😍`;
+const FAQ=[
+ {q:"شلون أطلب؟ 🛍️",re:/(اطلب|أطلب|طلب|اوردر|أوردر)/,a:`يا هلا 🤍 عشان نثبت طلبك عطنا:
+1️⃣ نوع البوكس وكم واحد تبي
+2️⃣ اسمك ورقم تلفونك
+3️⃣ منطقتك والعنوان
+4️⃣ أي يوم يناسبك للتوصيل
+5️⃣ تبي كرت إهداء؟ اكتب لنا الكلام اللي تبيه 💌
+⏳ آخر يوم لطلبات العيد الوطني: 13 ديسمبر`},
+ {q:"شكثر التوصيل؟ 🚘",re:/(توصيل|توصلون|توصل|ديليفري|delivery)/i,a:`🚘 نوصل لكل مناطق البحرين
+📍 مدينة حمد وما حولها — 2.5 د.ب
+📍 المحرق وما حولها — 3 د.ب
+📍 باقي المناطق — عطنا خبر وين وبنقولك السعر
+🎁 3 بوكسات وفوق = التوصيل ببلاش
+📦 توصيل طلبات العيد الوطني من 14 لين 16 ديسمبر`},
+ {q:"شلون أدفع؟ 💳",re:/(دفع|ادفع|أدفع|بنفت|كاش|benefit)/i,a:`💳 تقدر تدفع كاش يوم الاستلام أو بنفت 🤍
+بعد ما نثبت طلبك نرسل لك المجموع وفيه التوصيل ✅`},
+ {q:"شكثر الأسعار؟ 🍫",re:/(سعر|اسعار|أسعار|شكثر|بكم|(^|\s)كم(\s|$)|منيو|المنيو|menu)/i,a:`بمناسبة العيد الوطني 🇧🇭 هذي أسعارنا:
+${MENU}
+🎁 3 بوكسات وفوق = التوصيل ببلاش
+أي بوكس عاجبك؟ 😍`}
+];
+const ORDER=[3,1,0,2]; // button order: prices, order, delivery, payment
+const TRY=["السلام عليكم","شكثر البوكس؟","توصلون الرفاع؟","أقدر أدفع بنفت؟","أبي أطلب 3 بوكسات","الجوكلت صحي؟"];
+const chat=document.getElementById('chat'),chips=document.getElementById('chips'),f=document.getElementById('f'),t=document.getElementById('t');
+let first=true;
+function add(cls,text,tag){const d=document.createElement('div');d.className='msg '+cls;if(tag){const s=document.createElement('span');s.className='tag';s.textContent=tag;d.appendChild(s)}d.appendChild(document.createTextNode(text));chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function note(text){const d=document.createElement('div');d.className='note';d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function customer(text){
+  add('me',text);
+  setTimeout(()=>{
+    if(first){first=false;add('biz',WELCOME,'رد تلقائي — أول رسالة');}
+    const hit=FAQ.find(x=>x.q===text)||FAQ.find(x=>x.re.test(text));
+    if(hit)add('biz',hit.a,'جواب: '+hit.q);
+    else if(!first&&chat.querySelectorAll('.me').length>1)note('ما في رد آلي لهالسؤال، أنت ترد بنفسك');
+  },350);
+}
+chips.innerHTML='';ORDER.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=FAQ[i].q;b.onclick=()=>customer(FAQ[i].q);chips.appendChild(b)});
+document.getElementById('try').innerHTML='';TRY.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>customer(x);document.getElementById('try').appendChild(b)});
+f.addEventListener('submit',e=>{e.preventDefault();const v=t.value.trim();if(!v)return;t.value='';customer(v)});
+function reset(){chat.innerHTML='';first=true;note('العميل فتح المحادثة')}
+document.getElementById('reset').onclick=reset;
+reset();
+}
+</script>
+</body>
+</html>

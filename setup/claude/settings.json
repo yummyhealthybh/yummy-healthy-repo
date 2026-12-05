@@ -1,0 +1,43 @@
+{
+  "enabledPlugins": {
+    "apify@inline": false,
+    "canva@inline": false
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/dist/**)",
+      "Read(**/build/**)",
+      "Read(**/.next/**)",
+      "Read(**/package-lock.json)",
+      "Read(**/yarn.lock)",
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/*.zip)",
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.psd)",
+      "Read(./Yummy-Healthyi-Um-Zainab.pdf)",
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Write(./.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*browser.*|mcp__.*Browser.*|mcp__claude-in-chrome__.*|mcp__.*computer.*",
+        "hooks": [
+          { "type": "command", "command": "python scripts/hooks/guard.py", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "python scripts/hooks/guard.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
